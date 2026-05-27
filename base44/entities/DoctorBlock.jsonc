@@ -1,0 +1,46 @@
+{
+  "name": "DoctorBlock",
+  "type": "object",
+  "properties": {
+    "doctor": {
+      "type": "string",
+      "enum": [
+        "Eva Lo Greco",
+        "Stanza 2 (visite)",
+        "Prescrizioni in presenza"
+      ],
+      "description": "Medico bloccato"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data del blocco"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Motivo del blocco (opzionale)"
+    }
+  },
+  "required": [
+    "doctor",
+    "date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

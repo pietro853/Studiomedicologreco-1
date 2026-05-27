@@ -1,0 +1,46 @@
+{
+  "name": "Announcement",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Titolo dell'annuncio"
+    },
+    "content": {
+      "type": "string",
+      "description": "Testo dell'annuncio"
+    },
+    "is_pinned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Annuncio in evidenza"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Annuncio visibile"
+    }
+  },
+  "required": [
+    "title",
+    "content"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

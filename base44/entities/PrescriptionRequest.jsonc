@@ -1,0 +1,98 @@
+{
+  "name": "PrescriptionRequest",
+  "type": "object",
+  "properties": {
+    "patient_name": {
+      "type": "string",
+      "description": "Nome e cognome del paziente"
+    },
+    "patient_phone": {
+      "type": "string",
+      "description": "Numero di telefono del paziente"
+    },
+    "medication": {
+      "type": "string",
+      "description": "Farmaco o prescrizione richiesta"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Note aggiuntive (include link foto allegate)"
+    },
+    "is_urgent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Richiesta urgente"
+    },
+    "prescription_type": {
+      "type": "string",
+      "enum": [
+        "in_presenza",
+        "online"
+      ],
+      "default": "online",
+      "description": "Tipo di prescrizione"
+    },
+    "requested_doctor": {
+      "type": "string",
+      "description": "Medico richiesto dal paziente (per online)"
+    },
+    "taken_by": {
+      "type": "string",
+      "enum": [
+        "",
+        "Eva Lo Greco",
+        "Pietro Lo Greco",
+        "Enrico Lo Greco"
+      ],
+      "default": "",
+      "description": "Medico che ha preso in carico la richiesta online"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data della richiesta"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_attesa",
+        "in_carico",
+        "completata",
+        "rifiutata"
+      ],
+      "default": "in_attesa",
+      "description": "Stato della richiesta"
+    }
+  },
+  "required": [
+    "patient_name",
+    "patient_phone",
+    "medication",
+    "date"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

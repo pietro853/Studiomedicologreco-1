@@ -1,0 +1,37 @@
+{
+  "name": "Review",
+  "type": "object",
+  "properties": {
+    "author_name": {
+      "type": "string",
+      "description": "Nome del recensore"
+    },
+    "rating": {
+      "type": "number",
+      "description": "Valutazione da 1 a 5"
+    },
+    "comment": {
+      "type": "string",
+      "description": "Testo della recensione"
+    }
+  },
+  "required": [
+    "author_name",
+    "rating",
+    "comment"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

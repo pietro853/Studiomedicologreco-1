@@ -1,0 +1,87 @@
+{
+  "name": "Appointment",
+  "type": "object",
+  "properties": {
+    "patient_name": {
+      "type": "string",
+      "description": "Nome e cognome del paziente"
+    },
+    "patient_phone": {
+      "type": "string",
+      "description": "Numero di telefono del paziente"
+    },
+    "patient_email": {
+      "type": "string",
+      "description": "Indirizzo email del paziente"
+    },
+    "patient_birth_year": {
+      "type": "string",
+      "description": "Anno di nascita del paziente"
+    },
+    "doctor": {
+      "type": "string",
+      "enum": [
+        "Eva Lo Greco",
+        "Eva Lo Greco (Stanza 2)",
+        "Prescrizioni in presenza"
+      ],
+      "description": "Medico scelto per la visita"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data dell'appuntamento"
+    },
+    "time_slot": {
+      "type": "string",
+      "description": "Fascia oraria dell'appuntamento"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Motivo della visita"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confermato",
+        "cancellato",
+        "completato"
+      ],
+      "default": "confermato",
+      "description": "Stato dell'appuntamento"
+    },
+    "reminder_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se il promemoria email \u00e8 stato inviato"
+    }
+  },
+  "required": [
+    "patient_name",
+    "patient_phone",
+    "doctor",
+    "date",
+    "time_slot"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
